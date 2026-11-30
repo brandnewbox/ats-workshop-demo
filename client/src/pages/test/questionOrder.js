@@ -1,7 +1,7 @@
 // The question that Next goes to after question `n` (numbers start at 1).
-// Flagged questions come back on the review screen.
-export function nextQuestionNumber(n, total, flagged) {
-  const next = flagged ? n + 2 : n + 1;
+// Flagged questions still come back on the review screen; a flag does not skip the next question.
+export function nextQuestionNumber(n, total) {
+  const next = n + 1;
   return next > total ? null : next;
 }
 

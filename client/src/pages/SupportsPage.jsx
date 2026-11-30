@@ -90,15 +90,16 @@ export default function SupportsPage() {
           {TOGGLES.map((t) => (
             <li key={t.key} className="support-item card">
               <div className="card-body">
-                <img src={t.icon} alt="Media content" width="32" height="32" className="support-picture" />
-                <div
+                <img src={t.icon} alt="" width="32" height="32" className="support-picture" />
+                <button
+                  type="button"
                   className={`support-toggle${supports[t.key] ? ' support-on' : ''}`}
-                  tabIndex={0}
+                  aria-pressed={Boolean(supports[t.key])}
                   onClick={() => change(t.key, !supports[t.key])}
                 >
                   <span className="support-switch">{supports[t.key] && <img src="/icons/check.svg" alt="" width="14" height="14" />}</span>
                   {t.label}
-                </div>
+                </button>
                 <p className="support-text">{t.text}</p>
               </div>
             </li>

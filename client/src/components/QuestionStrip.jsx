@@ -14,8 +14,18 @@ export default function QuestionStrip({ questions, current, responses, flags, on
                 onClick={() => onGo(q.number)}
               >
                 {q.number}
-                {answered && <img src="/icons/answered.svg" alt="Media content" width="12" height="12" />}
-                {flagged && <img src="/icons/flagged.svg" alt="Media content" width="12" height="12" />}
+                {answered && (
+                  <>
+                    <img src="/icons/answered.svg" alt="" width="12" height="12" />
+                    <span className="visually-hidden">answered</span>
+                  </>
+                )}
+                {flagged && (
+                  <>
+                    <img src="/icons/flagged.svg" alt="" width="12" height="12" />
+                    <span className="visually-hidden">flagged</span>
+                  </>
+                )}
               </button>
             </li>
           );

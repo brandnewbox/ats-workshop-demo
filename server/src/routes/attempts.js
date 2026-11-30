@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { requireStudent } from '../session.js';
 import { countCorrect, scorePercent } from '../score.js';
+import { EXTRA_TIME_FACTOR, findSupports } from '../supports.js';
 
 export const SURVEY_ANSWERS = ['easy', 'just-right', 'hard', 'very-hard'];
 
@@ -26,10 +27,12 @@ export function attemptRoutes() {
     const test = db.prepare('SELECT * FROM tests WHERE id = ?').get(Number(req.params.testId));
     if (!test) return res.status(404).json({ error: 'This test was not found.' });
 
+    const supports = findSupports(db, req.student.id);
+    const minutes = supports.extraTime ? test.minutes * EXTRA_TIME_FACTOR : test.minutes;
     const { lastInsertRowid } = db
       .prepare('INSERT INTO attempts (student_id, test_id, minutes, started_at) VALUES (?, ?, ?, ?)')
-      .run(req.student.id, test.id, test.minutes, new Date().toISOString());
-    res.status(201).json({ id: Number(lastInsertRowid), minutes: test.minutes });
+      .run(req.student.id, test.id, minutes, new Date().toISOString());
+    res.status(201).json({ id: Number(lastInsertRowid), minutes });
   });
 
   router.get('/attempts/:attemptId', requireStudent, (req, res) => {

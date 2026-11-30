@@ -7,5 +7,5 @@
     "highContrast": true,
     "parentEmail": "jordan.parent@example.com"
   },
-  { "studentId": 3, "magnifier": true, "readingColour": "plum", "fontSize": "large" }
+  { "studentId": 3, "magnifier": true, "readingColour": "light-green", "fontSize": "large" }
 ]

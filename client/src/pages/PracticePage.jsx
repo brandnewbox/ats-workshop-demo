@@ -37,7 +37,7 @@ export default function PracticePage() {
 
   return (
     <>
-      <div className="page-title">Practice</div>
+      <h1 className="page-title">Practice</h1>
       <p>Choose a subject and a grade, then start a practice test.</p>
 
       <div className="filter-row">
@@ -46,6 +46,7 @@ export default function PracticePage() {
           <button
             type="button"
             className={`btn filter-btn${subject === null ? ' active' : ''}`}
+            aria-pressed={subject === null}
             onClick={() => setSubject(null)}
           >
             All subjects
@@ -55,6 +56,7 @@ export default function PracticePage() {
               key={name}
               type="button"
               className={`btn filter-btn${subject === index ? ' active' : ''}`}
+              aria-pressed={subject === index}
               onClick={() => setSubject(index)}
             >
               {name}
@@ -69,6 +71,7 @@ export default function PracticePage() {
           <button
             type="button"
             className={`btn filter-btn${grade === null ? ' active' : ''}`}
+            aria-pressed={grade === null}
             onClick={() => setGrade(null)}
           >
             All grades
@@ -78,6 +81,7 @@ export default function PracticePage() {
               key={g}
               type="button"
               className={`btn filter-btn${grade === g ? ' active' : ''}`}
+              aria-pressed={grade === g}
               onClick={() => setGrade(g)}
             >
               Grade {g}

@@ -41,11 +41,11 @@ export function resultRoutes() {
     const attempts = db
       .prepare(
         `SELECT a.*, t.title FROM attempts a JOIN tests t ON t.id = a.test_id
-          WHERE a.student_id = ? AND a.submitted_at IS NOT NULL`,
+          WHERE a.student_id = ? AND a.submitted_at IS NOT NULL
+          ORDER BY a.submitted_at DESC`,
       )
       .all(req.student.id);
     const results = attempts.map((a) => summary(db, a));
-    results.sort((a, b) => b.date.localeCompare(a.date));
     res.json(results);
   });
 

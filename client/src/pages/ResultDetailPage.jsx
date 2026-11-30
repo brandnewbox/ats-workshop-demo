@@ -34,18 +34,24 @@ export default function ResultDetailPage() {
       <p className="result-score">
         Score: {result.correct} of {result.total} ({result.percent}%). Submitted {result.date}.
       </p>
-      <img src={`/api/results/${result.id}/chart.png`} alt="chart.png" className="result-chart" width="240" height="150" />
+      <img
+        src={`/api/results/${result.id}/chart.png`}
+        alt={`Bar chart: ${result.correct} correct and ${result.total - result.correct} incorrect answers`}
+        className="result-chart"
+        width="240"
+        height="150"
+      />
 
       <h2 className="h4 mt-4">Your answers</h2>
       <div className="result-legend">
         <span>
-          <img src="/icons/correct.svg" alt="Media content" width="16" height="16" /> Correct
+          <img src="/icons/correct.svg" alt="" width="16" height="16" /> Correct
         </span>
         <span>
-          <img src="/icons/incorrect.svg" alt="Media content" width="16" height="16" /> Incorrect
+          <img src="/icons/incorrect.svg" alt="" width="16" height="16" /> Incorrect
         </span>
         <span>
-          <img src="/icons/flagged.svg" alt="Media content" width="16" height="16" /> Flagged
+          <img src="/icons/flagged.svg" alt="" width="16" height="16" /> Flagged
         </span>
       </div>
       <div className="result-filter" role="group" aria-label="Show">
@@ -54,6 +60,7 @@ export default function ResultDetailPage() {
             key={f}
             type="button"
             className={`btn btn-sm${filter === f ? ' btn-primary' : ' btn-outline-primary'}`}
+            aria-pressed={filter === f}
             onClick={() => setFilter(f)}
           >
             {f}

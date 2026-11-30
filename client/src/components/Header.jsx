@@ -30,13 +30,13 @@ export default function Header() {
             {LINKS.map((link) => (
               <li key={link.to}>
                 <NavLink to={link.to}>
-                  <img src={link.icon} alt={`${link.label} icon`} width="18" height="18" /> {link.label}
+                  <img src={link.icon} alt="" width="18" height="18" /> {link.label}
                 </NavLink>
               </li>
             ))}
             <li>
               <button type="button" className="nav-sign-out" onClick={handleSignOut}>
-                <img src="/icons/sign-out.svg" alt="Sign Out icon" width="18" height="18" /> Sign Out
+                <img src="/icons/sign-out.svg" alt="" width="18" height="18" /> Sign Out
               </button>
             </li>
           </ul>

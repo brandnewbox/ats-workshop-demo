@@ -115,6 +115,7 @@ export default function ReviewPage() {
       <button
         type="button"
         className={`btn btn-sm flagged-only${flaggedOnly ? ' btn-warning' : ' btn-outline-secondary'}`}
+        aria-pressed={flaggedOnly}
         onClick={() => setFlaggedOnly(!flaggedOnly)}
       >
         Show flagged only

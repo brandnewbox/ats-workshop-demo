@@ -9,11 +9,20 @@ export default function LoginPage() {
   const navigate = useNavigate();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [errors, setErrors] = useState({});
   const [busy, setBusy] = useState(false);
+
+  function validate() {
+    const next = {};
+    if (!username.trim()) next.username = 'Username is required.';
+    if (!password) next.password = 'Password is required.';
+    setErrors(next);
+    return Object.keys(next).length === 0;
+  }
 
   async function handleSubmit(event) {
     event.preventDefault();
-    if (!username.trim() || !password) {
+    if (!validate()) {
       dispatch(showError('Username and Password are required'));
       return;
     }
@@ -42,10 +51,18 @@ export default function LoginPage() {
               id="username"
               name="username"
               className="form-control"
-              autoComplete="off"
+              aria-label="Username"
+              autoComplete="on"
+              aria-invalid={errors.username ? 'true' : undefined}
+              aria-describedby={errors.username ? 'username-error' : undefined}
               value={username}
               onChange={(e) => setUsername(e.target.value)}
             />
+            {errors.username && (
+              <div id="username-error" className="form-text text-danger">
+                {errors.username}
+              </div>
+            )}
           </div>
           <div className="mb-3">
             <label htmlFor="password" className="form-label">
@@ -56,9 +73,16 @@ export default function LoginPage() {
               name="password"
               type="password"
               className="form-control"
+              aria-invalid={errors.password ? 'true' : undefined}
+              aria-describedby={errors.password ? 'password-error' : undefined}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
+            {errors.password && (
+              <div id="password-error" className="form-text text-danger">
+                {errors.password}
+              </div>
+            )}
           </div>
           <button type="submit" className="btn btn-primary w-100" disabled={busy}>
             Sign In
